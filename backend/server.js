@@ -11,12 +11,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Logging middleware
-app.use((req, res, next) => {
-  console.log(`${new Date().toISOString()} - ${req.method} ${req.path}`);
-  next();
-});
-
 app.get("/test", (req, res) => {
   res.send("Server working");
 });
@@ -24,15 +18,6 @@ app.get("/test", (req, res) => {
 app.use("/api/products", productRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/auth", authRoutes);
-
-// Global error handler middleware
-app.use((err, req, res, next) => {
-  console.error("Error:", err);
-  res.status(500).json({ 
-    error: err.message,
-    details: err.stack 
-  });
-});
 
 mongoose.connect("mongodb://127.0.0.1:27017/inventorydb")
 .then(() => console.log("MongoDB Connected"))
